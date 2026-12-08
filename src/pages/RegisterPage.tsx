@@ -4,8 +4,7 @@ import { Compass, Eye, EyeOff, ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { extractErrorMessage } from '../services/api';
-
-const AUTH_IMAGE = '/src/assets/images/auth_travel_editorial_1796710499339.jpg';
+import AUTH_IMAGE from '../assets/images/auth_travel_editorial_1796710499339.jpg';
 
 export function RegisterPage() {
   const { register } = useAuth();

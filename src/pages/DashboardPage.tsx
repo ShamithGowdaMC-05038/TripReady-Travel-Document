@@ -37,8 +37,7 @@ import {
   formatRelativeTime,
   getReadinessLabelTextClass,
 } from '../utils/format';
-
-const SINGAPORE_COVER = '/src/assets/images/trip_singapore_cover_1796710499310.jpg';
+import SINGAPORE_COVER from '../assets/images/trip_singapore_cover_1796710499310.jpg';
 
 export function DashboardPage() {
   const { user } = useAuth();

@@ -81,6 +81,17 @@
 
 ---
 
+## Deploying to GitHub Pages
+
+A pre-configured workflow is included at `.github/workflows/deploy.yml`:
+
+1. Push your repository to GitHub (`main` or `master` branch).
+2. In your GitHub repository, go to **Settings → Pages → Build and deployment → Source** and select **GitHub Actions** (do not serve raw source files from the `main` branch root, since browsers cannot execute uncompiled `.tsx` files directly).
+3. GitHub Actions will automatically build `dist/` with relative asset paths (`base: './'`) and publish the site.
+4. *(Optional)* To connect your GitHub Pages frontend to a hosted Express + MongoDB backend (e.g., Render, Railway, or Cloud Run), add a repository variable `VITE_API_BASE_URL` pointing to your backend `/api` URL and re-run the workflow. Without a live backend URL, the GitHub Pages site runs in interactive demonstration preview mode so every screen works cleanly.
+
+---
+
 ## Key Security Controls
 
 - Passwords hashed with `bcryptjs` (cost factor 12) and excluded from default queries.
