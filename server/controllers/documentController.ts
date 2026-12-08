@@ -2,13 +2,13 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import type { Response, NextFunction } from 'express';
-import { Trip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import { TravelDocument } from '../models/Document';
-import { Notification } from '../models/Notification';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
-import { escapeRegex, evaluateDocumentExpiry, validateFileSignature } from '../utils/readiness';
+import { Trip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import { TravelDocument } from '../models/Document.ts';
+import { Notification } from '../models/Notification.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
+import { escapeRegex, evaluateDocumentExpiry, validateFileSignature } from '../utils/readiness.ts';
 import {
   UPLOADS_DIR,
   enrichDocumentRecord,
@@ -16,7 +16,7 @@ import {
   resolveSafeUploadPath,
   safelyRemoveUploadedFile,
   syncNotificationsForUser,
-} from '../services/tripService';
+} from '../services/tripService.ts';
 
 const MIME_TO_EXT: Record<string, string> = {
   'application/pdf': '.pdf',

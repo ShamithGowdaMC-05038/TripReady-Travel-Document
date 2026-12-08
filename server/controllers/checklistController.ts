@@ -1,10 +1,10 @@
 import type { Response, NextFunction } from 'express';
-import { Trip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import { ChecklistItem } from '../models/ChecklistItem';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
-import { getTripReadinessSummary, logActivity } from '../services/tripService';
+import { Trip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import { ChecklistItem } from '../models/ChecklistItem.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
+import { getTripReadinessSummary, logActivity } from '../services/tripService.ts';
 
 export async function listChecklist(
   req: AuthenticatedRequest,

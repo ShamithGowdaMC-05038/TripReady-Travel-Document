@@ -4,21 +4,45 @@ import cors from 'cors';
 import helmet from 'helmet';
 import path from 'path';
 import fs from 'fs';
-import { connectDB } from './server/config/db';
-import apiRoutes from './server/routes/api';
-import { errorHandler } from './server/middleware/errorHandler';
-import { ensureDemoSeedData } from './server/seed';
+import { connectDB } from './server/config/db.ts';
+import apiRoutes from './server/routes/api.ts';
+import { errorHandler } from './server/middleware/errorHandler.ts';
+import { ensureDemoSeedData } from './server/seed.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
-async function startServer(): Promise<void> {
-  await connectDB();
+let dbInitPromise: Promise<void> | null = null;
+let dbState: 'connecting' | 'ready' | 'error' = 'connecting';
+let dbLastError: string | null = null;
 
-  // Seed clearly labeled demonstration data in development/preview if empty
-  if (!isProduction || process.env.ENABLE_DEMO_SEED === 'true') {
-    await ensureDemoSeedData();
+function ensureDbReady(): Promise<void> {
+  if (!dbInitPromise) {
+    dbState = 'connecting';
+    dbLastError = null;
+    dbInitPromise = (async () => {
+      const { embedded } = await connectDB();
+      // Seed clearly labeled demonstration data when running in dev, on embedded preview DB, or when explicitly enabled
+      if (!isProduction || embedded || process.env.ENABLE_DEMO_SEED === 'true') {
+        await ensureDemoSeedData();
+      }
+      dbState = 'ready';
+    })().catch((err) => {
+      dbState = 'error';
+      dbLastError = err instanceof Error ? err.message : String(err);
+      dbInitPromise = null;
+      console.error('[TripReady] Database initialization failed:', err);
+      throw err;
+    });
   }
+  return dbInitPromise;
+}
+
+async function startServer(): Promise<void> {
+  // Kick off DB connection immediately in the background so Cloud Run startup probes never time out
+  void ensureDbReady().catch(() => {
+    // Logged inside ensureDbReady; subsequent API requests will retry cleanly
+  });
 
   const app = express();
   app.set('trust proxy', 1);
@@ -60,9 +84,29 @@ async function startServer(): Promise<void> {
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 
-  // Health endpoint
+  // Health endpoint responds immediately for Cloud Run liveness/startup checks
   app.get('/api/health', (_req, res) => {
-    res.json({ success: true, service: 'TripReady API', timestamp: new Date().toISOString() });
+    res.json({
+      success: true,
+      service: 'TripReady API',
+      database: dbState,
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // Ensure MongoDB connection is ready before handling API routes
+  app.use('/api', async (_req, res, next) => {
+    try {
+      await ensureDbReady();
+      next();
+    } catch {
+      res.status(503).json({
+        success: false,
+        message: dbLastError
+          ? `Database is temporarily unavailable: ${dbLastError}`
+          : 'Database is still initializing. Please retry in a moment.',
+      });
+    }
   });
 
   // Mount MERN REST API routes

@@ -1,8 +1,8 @@
 import type { Request, Response, NextFunction } from 'express';
-import { User } from '../models/User';
-import { clearAuthCookie, setAuthCookie, signAuthToken } from '../config/jwt';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
+import { User } from '../models/User.ts';
+import { clearAuthCookie, setAuthCookie, signAuthToken } from '../config/jwt.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
 
 export async function register(
   req: Request,

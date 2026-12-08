@@ -1,9 +1,9 @@
 import type { Response, NextFunction } from 'express';
-import { Trip } from '../models/Trip';
-import { Booking } from '../models/Booking';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
-import { getTripReadinessSummary, logActivity } from '../services/tripService';
+import { Trip } from '../models/Trip.ts';
+import { Booking } from '../models/Booking.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
+import { getTripReadinessSummary, logActivity } from '../services/tripService.ts';
 
 export async function listTripBookings(
   req: AuthenticatedRequest,

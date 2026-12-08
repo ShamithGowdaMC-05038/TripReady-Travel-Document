@@ -1,10 +1,10 @@
 import type { Response, NextFunction } from 'express';
-import { Notification } from '../models/Notification';
-import { Trip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
-import { syncNotificationsForUser } from '../services/tripService';
+import { Notification } from '../models/Notification.ts';
+import { Trip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
+import { syncNotificationsForUser } from '../services/tripService.ts';
 
 export async function listNotifications(
   req: AuthenticatedRequest,

@@ -1,13 +1,13 @@
 import 'dotenv/config';
-import { connectDB, disconnectDB } from './config/db';
-import { User } from './models/User';
-import { Trip } from './models/Trip';
-import { Traveller } from './models/Traveller';
-import { TravelDocument } from './models/Document';
-import { ChecklistItem } from './models/ChecklistItem';
-import { Booking } from './models/Booking';
-import { ActivityLog } from './models/ActivityLog';
-import { syncNotificationsForUser } from './services/tripService';
+import { connectDB, disconnectDB } from './config/db.ts';
+import { User } from './models/User.ts';
+import { Trip } from './models/Trip.ts';
+import { Traveller } from './models/Traveller.ts';
+import { TravelDocument } from './models/Document.ts';
+import { ChecklistItem } from './models/ChecklistItem.ts';
+import { Booking } from './models/Booking.ts';
+import { ActivityLog } from './models/ActivityLog.ts';
+import { syncNotificationsForUser } from './services/tripService.ts';
 
 export const DEMO_EMAIL = 'alex.johnson@tripready.demo';
 export const DEMO_PASSWORD = 'DemoPass123!';

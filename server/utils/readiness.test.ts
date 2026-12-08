@@ -7,7 +7,7 @@ import {
   maskSensitiveNumber,
   validateFileSignature,
   getReadinessLabel,
-} from './readiness';
+} from './readiness.ts';
 
 const REF_DATE = new Date('2026-06-15T12:00:00.000Z');
 

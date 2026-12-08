@@ -1,15 +1,15 @@
 import type { Response, NextFunction } from 'express';
-import { Trip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import { TravelDocument } from '../models/Document';
-import { ChecklistItem } from '../models/ChecklistItem';
-import { ActivityLog } from '../models/ActivityLog';
-import type { AuthenticatedRequest } from '../middleware/auth';
+import { Trip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import { TravelDocument } from '../models/Document.ts';
+import { ChecklistItem } from '../models/ChecklistItem.ts';
+import { ActivityLog } from '../models/ActivityLog.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
 import {
   enrichDocumentRecord,
   getTripReadinessSummary,
   syncNotificationsForUser,
-} from '../services/tripService';
+} from '../services/tripService.ts';
 
 export async function getDashboardStats(
   req: AuthenticatedRequest,

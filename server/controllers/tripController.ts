@@ -1,13 +1,13 @@
 import type { Response, NextFunction } from 'express';
-import { Trip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import { TravelDocument } from '../models/Document';
-import { ChecklistItem } from '../models/ChecklistItem';
-import { Booking } from '../models/Booking';
-import { ActivityLog } from '../models/ActivityLog';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
-import { escapeRegex, maskSensitiveNumber } from '../utils/readiness';
+import { Trip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import { TravelDocument } from '../models/Document.ts';
+import { ChecklistItem } from '../models/ChecklistItem.ts';
+import { Booking } from '../models/Booking.ts';
+import { ActivityLog } from '../models/ActivityLog.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
+import { escapeRegex, maskSensitiveNumber } from '../utils/readiness.ts';
 import {
   cascadeDeleteTrip,
   enrichDocumentRecord,
@@ -15,7 +15,7 @@ import {
   logActivity,
   seedTripChecklist,
   syncNotificationsForUser,
-} from '../services/tripService';
+} from '../services/tripService.ts';
 
 export async function listTrips(
   req: AuthenticatedRequest,

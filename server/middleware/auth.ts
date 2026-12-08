@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from 'express';
-import { User } from '../models/User';
-import { AUTH_COOKIE_NAME, parseCookies, verifyAuthToken } from '../config/jwt';
+import { User } from '../models/User.ts';
+import { AUTH_COOKIE_NAME, parseCookies, verifyAuthToken } from '../config/jwt.ts';
 
 export interface AuthenticatedRequest extends Request {
   user?: {

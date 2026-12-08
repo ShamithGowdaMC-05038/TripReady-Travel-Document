@@ -1,12 +1,13 @@
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
-import { Trip, type ITrip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import { TravelDocument } from '../models/Document';
-import { ChecklistItem } from '../models/ChecklistItem';
-import { Booking } from '../models/Booking';
-import { Notification } from '../models/Notification';
-import { ActivityLog } from '../models/ActivityLog';
+import { Trip, type ITrip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import { TravelDocument } from '../models/Document.ts';
+import { ChecklistItem } from '../models/ChecklistItem.ts';
+import { Booking } from '../models/Booking.ts';
+import { Notification } from '../models/Notification.ts';
+import { ActivityLog } from '../models/ActivityLog.ts';
 import {
   calculateTripReadiness,
   evaluateDocumentExpiry,
@@ -14,10 +15,21 @@ import {
   maskSensitiveNumber,
   type ExpiryEvaluation,
   type ReadinessSummary,
-} from '../utils/readiness';
+} from '../utils/readiness.ts';
 
-export const UPLOADS_DIR = path.resolve(process.cwd(), 'server', 'uploads');
-fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+function resolveWritableUploadsDir(): string {
+  const preferred = path.resolve(process.cwd(), 'server', 'uploads');
+  try {
+    fs.mkdirSync(preferred, { recursive: true });
+    return preferred;
+  } catch {
+    const fallback = path.join(os.tmpdir(), 'tripready-uploads');
+    fs.mkdirSync(fallback, { recursive: true });
+    return fallback;
+  }
+}
+
+export const UPLOADS_DIR = resolveWritableUploadsDir();
 
 export interface EnrichedDocument {
   _id: string;

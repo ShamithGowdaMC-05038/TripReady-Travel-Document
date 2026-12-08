@@ -1,19 +1,19 @@
 import type { Response, NextFunction } from 'express';
-import { Trip } from '../models/Trip';
-import { Traveller } from '../models/Traveller';
-import { TravelDocument } from '../models/Document';
-import { ChecklistItem } from '../models/ChecklistItem';
-import { Notification } from '../models/Notification';
-import type { AuthenticatedRequest } from '../middleware/auth';
-import { ApiError } from '../middleware/errorHandler';
-import { maskSensitiveNumber } from '../utils/readiness';
+import { Trip } from '../models/Trip.ts';
+import { Traveller } from '../models/Traveller.ts';
+import { TravelDocument } from '../models/Document.ts';
+import { ChecklistItem } from '../models/ChecklistItem.ts';
+import { Notification } from '../models/Notification.ts';
+import type { AuthenticatedRequest } from '../middleware/auth.ts';
+import { ApiError } from '../middleware/errorHandler.ts';
+import { maskSensitiveNumber } from '../utils/readiness.ts';
 import {
   enrichDocumentRecord,
   logActivity,
   safelyRemoveUploadedFile,
   seedTravellerChecklist,
   syncNotificationsForUser,
-} from '../services/tripService';
+} from '../services/tripService.ts';
 
 export async function listTripTravellers(
   req: AuthenticatedRequest,
