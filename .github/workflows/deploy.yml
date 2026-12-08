@@ -27,10 +27,12 @@ jobs:
           node-version: "22"
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+        env:
+          MONGOMS_DISABLE_POSTINSTALL: "1"
 
       - name: Build Vite production bundle
-        run: npm run build
+        run: npm run build && touch dist/.nojekyll
         env:
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
 
