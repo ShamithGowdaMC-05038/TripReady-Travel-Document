@@ -1,0 +1,6 @@
+{
+  "name": "TripReady – Travel Document Checklist",
+  "description": "Centralized travel document readiness platform for managing trips, travellers, checklists, bookings, and document expiry alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
